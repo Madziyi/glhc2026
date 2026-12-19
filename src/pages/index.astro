@@ -1,14 +1,5 @@
 ---
 import '../styles/glhc003.css';
-import SubmissionInstructions from '../components/SubmissionInstructions.astro';
-import NovemberInfoSession from '../components/NovemberInfoSession.astro';
-import config from '../../public/site-config.js?raw';
-const registrationUrl = config.match(/lumaUrl:\s*'([^']+)'/)?.[1];
-const virtualRegistrationUrl = config.match(/virtualLumaUrl:\s*'([^']+)'/)?.[1];
-const submissionOpensAt = config.match(/submissionOpensAt:\s*'([^']+)'/)?.[1];
-if (!submissionOpensAt || !Number.isFinite(Date.parse(submissionOpensAt))) throw new Error('A valid submission opening timestamp is required.');
-if (!registrationUrl || !registrationUrl.startsWith('https://luma.com/')) throw new Error('A valid organizer in-person Luma destination is required.');
-if (!virtualRegistrationUrl || !virtualRegistrationUrl.startsWith('https://luma.com/')) throw new Error('A valid organizer virtual Luma destination is required.');
 ---
 <!doctype html>
 <html lang="en" class="static-motion">
@@ -24,11 +15,10 @@ if (!virtualRegistrationUrl || !virtualRegistrationUrl.startsWith('https://luma.
         document.documentElement.classList.remove('static-motion');
       }
     </script>
-    <meta name="description" content="Make waves with real Great Lakes data. A student hackathon for every skill level, with equipment provided and CASH Prizes." />
+    <meta name="description" content="Round 1 submissions are closed. Round 2 of the Great Lakes Hackathon Challenge is underway, with creative projects moving toward prototypes and public displays." />
     <title>Great Lakes Hackathon Challenge</title>
     <link rel="preload" href="/assets/team-lab.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="/fonts/google-sans/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline src="/site-config.js"></script>
   </head>
   <body>
     <div class="intro-preloader" id="intro-preloader" role="status" aria-live="polite" hidden><p><strong>Into art, science, technology, or just curious? This event is for you.</strong></p></div>
@@ -62,7 +52,7 @@ if (!virtualRegistrationUrl || !virtualRegistrationUrl.startsWith('https://luma.
     </script>
     <a class="skip-link" href="#challenge">Skip to the challenge</a>
     <header class="site-header">
-      <nav aria-label="Main navigation"><a class="button header-register header-event" data-event-trigger href="#november-info-session">Attend the Info Session <span class="header-event__date">· Nov 26</span><span aria-hidden="true">↗</span></a><a class="button header-register" data-submission-trigger href="#submission-options">Submit An Idea <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Main navigation"><a class="button header-register" href="#challenge">What’s the challenge? <span aria-hidden="true">↗</span></a></nav>
     </header>
     <div id="stage" class="lake-stage" aria-hidden="true"><div class="lake-backdrop"></div><canvas id="buoy-canvas"></canvas><div class="fallback-illustration"><img src="/assets/buoy-cutout.webp" alt="" width="172" height="344" /></div><span id="stage-label" hidden>Surface view</span><output id="scene-readout" hidden data-progress="0" data-phase="surface" data-camera-parked="false" data-draw-calls="0" data-triangles="0" data-frame-ms="0"><span id="readout-progress"></span><span id="readout-phase"></span><span id="readout-render"></span></output></div>
     <div id="scene-loading" class="scene-loading" role="status" aria-live="polite" hidden><span id="loading-label">Preparing the lake…</span><button id="scene-retry" type="button" hidden>Retry 3D</button></div>
@@ -70,8 +60,8 @@ if (!virtualRegistrationUrl || !virtualRegistrationUrl.startsWith('https://luma.
       <section class="invitation chapter" id="invitation" aria-labelledby="invitation-title">
         <div class="hero-copy"><h1 id="invitation-title">Great Lakes<br />Hackathon <em>Challenge</em></h1></div>
         <figure class="hero-photo"><div class="hero-photo__frame"><img src="/assets/team-lab.webp" width="1276" height="960" alt="A group of students and researchers gathered around scientific equipment in a research laboratory." fetchpriority="high" decoding="async" /><span class="prize-burst"><span><strong>CASH</strong>Prizes</span></span><span class="hero-photo__callout"><span>YOUR IDEA COULD BE FEATURED</span><span>AT TOURIST ATTRACTIONS ↗</span></span></div><figcaption class="sr-only">CASH Prizes for top projects.</figcaption></figure>
-        <div class="hero-details"><p class="hero-description">Join solo or as a team and bring Great Lakes data to life through lights, sound, interactive dashboards, or something entirely new. We want to see your ideas!</p><p class="hero-dates"><span id="submission-opening" data-opens-at={submissionOpensAt}>Idea Submissions OPEN: Nov 5th at 5:30 pm ET.</span><span>Idea Submissions CLOSE: Dec 3rd.</span></p></div>
-        <nav class="hero-actions" aria-label="Explore the event"><a class="button hero-jump" data-submission-trigger href="#submission-options">Submit an Idea</a><a class="button hero-jump" href="#challenge">What’s the challenge?</a></nav>
+        <div class="hero-details"><p class="hero-description">Students are turning Great Lakes data into creative public experiences through lights, sound, interactive displays, and more. Discover how ideas become reality.</p><p class="hero-dates"><span>Round 1 submissions are closed. Round 2 is underway.</span></p></div>
+        <nav class="hero-actions" aria-label="Explore the event"><a class="button hero-jump" href="#challenge">What’s the challenge?</a></nav>
         <a class="scroll-cue" href="#surface">SCROLL FOR A COOL BREAKDOWN<img src="/assets/scroll_down.svg" alt="" width="48" height="48" aria-hidden="true" /><span class="scroll-cue-static" aria-hidden="true">↓</span></a>
       </section>
       <section class="surface chapter" id="surface" aria-labelledby="surface-title" tabindex="-1">
@@ -89,46 +79,13 @@ if (!virtualRegistrationUrl || !virtualRegistrationUrl.startsWith('https://luma.
       </section>
       <section class="challenge challenge-rounds chapter" id="challenge" aria-labelledby="challenge-title" tabindex="-1">
         <div class="challenge-intro"><h2 class="eyebrow" id="challenge-title"><span id="how-it-works">4/4: How it works</span></h2></div>
-        <article class="challenge-round round-one" aria-labelledby="round-one-title"><h3 id="round-one-title"><span>Round 1 -</span> Submit Your Idea</h3><p class="round-subtitle">Open To Everyone</p><p>Have a creative idea for bringing Great Lakes data to life? We want to hear it!</p><ul><li><strong>Go solo or team up.</strong> Submit individually or with a group.</li><li><strong>All skills welcome.</strong> No coding, design, or technical experience needed.</li><li><strong>Get creative with real data.</strong> Think lights, sound, interactive displays, art, or something entirely new.</li><li><strong>No prototype required.</strong> Just share your idea and how it could work.</li></ul><p class="round-selection"><strong>10 ideas will be selected to advance to Round Two.</strong></p></article>
+        <article class="challenge-round round-one" aria-labelledby="round-one-title"><h3 id="round-one-title"><span>Round 1 -</span> Submit Your Idea</h3><p class="round-subtitle">Submissions Closed · December 3, 2026</p><p>Round 1 invited students to submit creative ideas for bringing Great Lakes data to life.</p><ul><li><strong>Individual or team entries.</strong> Participants could enter solo or with a group.</li><li><strong>All skills welcome.</strong> No coding, design, or technical experience was required.</li><li><strong>Get creative with real data.</strong> Think lights, sound, interactive displays, art, or something entirely new.</li><li><strong>No prototype required.</strong> Round 1 focused on an idea and how it could work.</li></ul><p class="round-selection"><strong>Round 1 submissions closed December 3. The challenge has moved into Round 2.</strong></p></article>
         <figure class="collage"><h3>There’s inspiration<br />to draw from.</h3><img src="/assets/glhc-communication-collage-640.webp" srcset="/assets/glhc-communication-collage-640.webp 640w, /assets/glhc-communication-collage-1080.webp 1080w" sizes="(min-width: 900px) 48vw, 90vw" width="1080" height="1080" alt="Collage of a green illuminated waterfront installation, an electronics controller with lights, and a purple LED display." loading="lazy" decoding="async" /><figcaption>Light. Hardware. A new way of seeing.<span>Illustrative inspiration for what data can become.</span></figcaption></figure>
         <article class="challenge-round round-two" aria-labelledby="round-two-title"><h3 id="round-two-title"><span>Round 2 -</span> Bring Your Idea to Life</h3><p class="round-subtitle">Build &amp; Showcase</p><p>Selected participants get the resources and support to turn their ideas into reality.</p><ul><li><strong>Receive a project budget.</strong> Funding to help build your idea.</li><li><strong>Access equipment and support.</strong> Get the tools and guidance you need.</li><li><strong>Build your creation.</strong> Transform your concept into a working project.</li><li><strong>Compete for cash prizes.</strong> Top projects will receive cash awards.</li><li><strong>Get featured publicly.</strong> Winning creations will become part of public displays at tourist destinations.</li></ul><p class="round-finale"><strong><em>Your idea could become something thousands of people experience.</em></strong></p></article>
       </section>
-      <section class="registration chapter" id="registration" aria-labelledby="registration-title"><div class="registration-inner"><p class="eyebrow">TAKE THE PLUNGE</p><h2 id="registration-title">Your idea could<br />make <em>waves.</em></h2><p class="registration-intro">No experience required. Bring your curiosity, work with a team, and create something worth sharing.</p><p class="registration-prize"><strong>CASH Prizes</strong> for top projects.</p><p>All experience levels welcome.<br />Your project could be showcased in public displays.</p><a class="button button--large" data-submission-trigger href="#submission-options">Submit An Idea <span aria-hidden="true">↗</span></a><p class="luma-note">Download the proposal template and see how to submit your idea.</p></div></section>
+<section class="registration chapter" id="registration" aria-labelledby="registration-title"><div class="registration-inner"><p class="eyebrow">ROUND 2 IN PROGRESS</p><h2 id="registration-title">From ideas<br />to <em>reality.</em></h2><p class="registration-intro">Round 1 submissions are closed. Round 2 is underway.</p><p class="registration-prize"><strong>CASH Prizes</strong> for top projects.</p><p>Selected projects move toward prototypes with mentorship, resources, and support. Winning creations could be showcased in public displays.</p><a class="button button--large" href="#challenge">What’s the challenge? <span aria-hidden="true">↗</span></a><p class="luma-note">Explore how the challenge works.</p></div></section>
     </main>
-    <section class="info-session-fallback event-fallback" id="november-info-session" aria-labelledby="event-fallback-title">
-      <p class="eyebrow">NOVEMBER 26 · IN PERSON</p>
-      <h2 id="event-fallback-title">Info Session</h2>
-      <NovemberInfoSession />
-    </section>
-    <dialog id="november-event-dialog" class="info-session-dialog event-dialog" aria-labelledby="november-event-title">
-      <div class="info-session-dialog__inner">
-        <button class="info-session-dialog__close" data-event-close type="button" aria-label="Close info session details"><span aria-hidden="true">×</span></button>
-        <p class="eyebrow">NOVEMBER 26 · IN PERSON</p>
-        <h2 id="november-event-title">Info Session</h2>
-        <NovemberInfoSession />
-      </div>
-    </dialog>
-    <section class="info-session-fallback" id="info-session-options" aria-labelledby="info-session-fallback-title"><p class="eyebrow">YOUR NEXT STEP</p><h2 id="info-session-fallback-title">Choose your info session.</h2><p>Join us in person or online.</p><div class="info-session-choices"><a class="info-session-choice" data-register href={registrationUrl} target="_blank" rel="noopener noreferrer"><span class="info-session-choice__eyebrow">IN PERSON</span><span class="info-session-choice__title">Attend in person</span><span class="info-session-choice__detail">University of Windsor</span><span class="info-session-choice__arrow" aria-hidden="true">↗</span></a><div class="info-session-divider" aria-hidden="true"><span>OR</span></div><a class="info-session-choice" data-register-virtual href={virtualRegistrationUrl} target="_blank" rel="noopener noreferrer"><span class="info-session-choice__eyebrow">VIRTUAL</span><span class="info-session-choice__title">Attend virtual info session</span><span class="info-session-choice__detail">Join online</span><span class="info-session-choice__arrow" aria-hidden="true">↗</span></a></div></section>
-    <dialog id="info-session-dialog" class="info-session-dialog" aria-labelledby="info-session-title" aria-describedby="info-session-description">
-      <div class="info-session-dialog__inner">
-        <button class="info-session-dialog__close" data-info-session-close type="button" aria-label="Close info session options"><span aria-hidden="true">×</span></button>
-        <p class="eyebrow">YOUR NEXT STEP</p>
-        <h2 id="info-session-title">Choose your info session.</h2>
-        <p id="info-session-description">Join us in person or online.</p>
-        <div class="info-session-choices"><a class="info-session-choice" data-register href={registrationUrl} target="_blank" rel="noopener noreferrer"><span class="info-session-choice__eyebrow">IN PERSON</span><span class="info-session-choice__title">Attend in person</span><span class="info-session-choice__detail">University of Windsor</span><span class="info-session-choice__arrow" aria-hidden="true">↗</span></a><div class="info-session-divider" aria-hidden="true"><span>OR</span></div><a class="info-session-choice" data-register-virtual href={virtualRegistrationUrl} target="_blank" rel="noopener noreferrer"><span class="info-session-choice__eyebrow">VIRTUAL</span><span class="info-session-choice__title">Attend virtual info session</span><span class="info-session-choice__detail">Join online</span><span class="info-session-choice__arrow" aria-hidden="true">↗</span></a></div>
-        <p class="info-session-dialog__note">Registration opens on Luma in a new tab.</p>
-      </div>
-    </dialog>
-    <section class="info-session-fallback submission-fallback" id="submission-options" aria-labelledby="submission-fallback-title"><h2 id="submission-fallback-title">Submit an Idea</h2><SubmissionInstructions /></section>
-    <dialog id="submission-dialog" class="info-session-dialog submission-dialog" aria-labelledby="submission-title">
-      <div class="info-session-dialog__inner">
-        <button class="info-session-dialog__close" data-submission-close type="button" aria-label="Close submission instructions"><span aria-hidden="true">×</span></button>
-        <p class="eyebrow">YOUR IDEA STARTS HERE</p>
-        <h2 id="submission-title">Submit an Idea</h2>
-        <SubmissionInstructions />
-      </div>
-    </dialog>
-    <footer class="site-footer"><a href="#invitation">Great Lakes Hackathon Challenge</a><span>Real data. Shared curiosity. New possibilities.</span><a data-info-session-trigger href="#info-session-options">Info session options</a><label class="motion-toggle"><input id="reduce-motion" type="checkbox" /><span>Less motion</span></label><a href="#invitation">Back to the surface ↑</a></footer>
-    <script>import '../scripts/glhc003/bootstrap.js'; import '../scripts/glhc003/info-session.js'; import '../scripts/glhc003/submission-dialog.js'; import '../scripts/glhc003/november-event.js';</script>
+    <footer class="site-footer"><a href="#invitation">Great Lakes Hackathon Challenge</a><span>Real data. Shared curiosity. New possibilities.</span><label class="motion-toggle"><input id="reduce-motion" type="checkbox" /><span>Less motion</span></label><a href="#invitation">Back to the surface ↑</a></footer>
+    <script>import '../scripts/glhc003/bootstrap.js';</script>
   </body>
 </html>

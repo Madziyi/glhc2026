@@ -1,7 +1,5 @@
 import { initSectionScroll } from './section-scroll.js';
-import { initSubmissionCountdown } from './submission-countdown.mjs';
 
-initSubmissionCountdown();
 initSectionScroll();
 const root = document.documentElement;
 const toggle = document.querySelector('#reduce-motion');
@@ -60,7 +58,7 @@ function loadScene() {
     return module;
   }).catch(error => {
     clearTimeout(timer);
-    fallback('The 3D lake is unavailable. The complete story and registration are ready below.');
+    fallback('The 3D lake is unavailable. The full challenge story is available below.');
     scenePromise = undefined;
     console.error('[GLHC story]', error);
   });
@@ -90,21 +88,4 @@ retry.addEventListener('click', () => {
   else loadScene();
 });
 
-// The organizer's public configuration is also read at build time for no-JS links.
-const configured = window.GLHC_CONFIG?.lumaUrl;
-if (configured && new URL(configured).protocol === 'https:') {
-  for (const link of document.querySelectorAll('[data-register]')) {
-    link.href = configured;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-}
-const virtualConfigured = window.GLHC_CONFIG?.virtualLumaUrl;
-if (virtualConfigured && new URL(virtualConfigured).protocol === 'https:') {
-  for (const link of document.querySelectorAll('[data-register-virtual]')) {
-    link.href = virtualConfigured;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-}
 if (!toggle.checked) requestAnimationFrame(loadScene);

@@ -301,3 +301,9 @@
 - Renamed the existing event header CTA "Attend the Info Session". Added native Add to Calendar disclosure below Google Maps in the shared November session detail component, preserving no-JS fallback.
 - Google Calendar URL prefills name, location, description and a 5:30–6:30 PM Eastern hold; an .ics file supports compatible Apple/Outlook/other calendars with DISPLAY reminders one day and one hour before. Explicitly notes end time is not confirmed; no account modification or automatic calendar insert.
 - Mobile header font/padding refined for the full label; existing submission buttons remain unchanged. Source contract validation completed; full Astro build, mobile/desktop browser and real-calendar app import not run.
+
+### 2026-12-18 — Round 2 homepage phase update
+- Removed old submission CTAs, email/download popup and no-JS fallback, obsolete Nov 26 event and calendar widgets, and previous Luma session chooser from the active HTML.
+- Replaced header/hero/final CTAs with "What’s the challenge?" to #challenge, and replaced old Nov 5 opening copy with the organizer's Round 1 closed / Round 2 underway message. Reworded Round 1 explanation in past tense and conclusion as prototype-development stage.
+- Bootstrap no longer starts stale countdown or injects retired registration links. Preserved scene and chapter navigation. Updated four regression test files.
+- Verification: source invariant checks; no full Astro build, browser UAT or production deployment verification.
